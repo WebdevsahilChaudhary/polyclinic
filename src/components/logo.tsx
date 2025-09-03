@@ -7,7 +7,7 @@ const Logo: FC = () => {
     <Link href="/" className="flex items-center gap-2">
       <Stethoscope className="h-6 w-6 text-primary" />
       <span className="text-xl font-bold text-foreground">
-        Raja Clinic
+        Dhanwantri Polyclinic
       </span>
     </Link>
   );

@@ -32,6 +32,7 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
 
   const toggleChat = () => {
     if (!isPageSection) {
@@ -40,11 +41,11 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
   };
 
   useEffect(() => {
-    if (isOpen && scrollAreaRef.current) {
+    if (isOpen && viewportRef.current) {
       setTimeout(() => {
-         if (scrollAreaRef.current) {
-            scrollAreaRef.current.querySelector('div:last-child')?.scrollIntoView({ behavior: 'smooth' });
-         }
+        if (viewportRef.current) {
+          viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
+        }
       }, 100);
     }
   }, [messages, isOpen]);
@@ -88,8 +89,8 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
     return (
         <Card className="flex flex-col h-[60vh] shadow-2xl">
           <CardContent className="flex-1 p-0">
-            <ScrollArea className="h-full p-4" ref={scrollAreaRef}>
-              <div className="space-y-4">
+            <ScrollArea className="h-full" ref={scrollAreaRef}>
+             <div className="p-4 space-y-4" ref={viewportRef}>
                 {messages.map((message) => (
                   <div
                     key={message.id}
@@ -184,8 +185,8 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
             </Button>
           </CardHeader>
           <CardContent className="flex-1 p-0">
-            <ScrollArea className="h-full p-4" ref={scrollAreaRef}>
-              <div className="space-y-4">
+            <ScrollArea className="h-full" ref={scrollAreaRef}>
+              <div className="p-4 space-y-4" ref={viewportRef}>
                 {messages.map((message) => (
                   <div
                     key={message.id}

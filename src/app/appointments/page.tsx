@@ -85,7 +85,7 @@ export default function AppointmentsPage() {
                         <FormControl>
                           <div className="relative">
                               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                              <Input placeholder="+91 12345 67890" {...field} className="pl-10" />
+                              <Input placeholder="074149 44464" {...field} className="pl-10" />
                           </div>
                         </FormControl>
                         <FormMessage />

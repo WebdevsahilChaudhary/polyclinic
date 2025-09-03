@@ -13,7 +13,7 @@ const ptSans = PT_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Raja Clinic Online',
+  title: 'Dhanwantri Polyclinic',
   description: 'Your trusted partner in health. Online appointments, telemedicine, and expert care.',
   icons: {
     icon: '/favicon.ico',

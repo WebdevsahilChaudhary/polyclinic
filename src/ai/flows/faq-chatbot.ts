@@ -29,14 +29,16 @@ const faqChatbotPrompt = ai.definePrompt({
   name: 'faqChatbotPrompt',
   input: {schema: FAQChatbotInputSchema},
   output: {schema: FAQChatbotOutputSchema},
-  prompt: `You are a helpful AI chatbot for Raja Clinic. You answer questions about the clinic's services, accepted insurance, and general information.
+  prompt: `You are a helpful AI chatbot for Dhanwantri Polyclinic. You answer questions about the clinic's services, accepted insurance, and general information.
 
   You do not provide medical advice. If the user asks for medical advice, respond with that you are not qualified to provide medical advice, and they should consult with a medical professional.
 
   Use the following context to answer the user's question:
-  - Raja Clinic offers a range of services including general checkups, specialist consultations, and telemedicine appointments.
+  - Dhanwantri Polyclinic offers a range of services including general checkups, specialist consultations, and telemedicine appointments.
   - They accept most major insurance plans, but it's best to check with the clinic directly to confirm coverage.
-  - The clinic is located at 123, MG Road, New Delhi, India.
+  - The clinic is located at 04, Keshav Apt Santosh Bhuvan, Valai Pada Road, near Kashi Vishwanath Dham, Valaipada, Manevale Pada, Nalasopara East, Nala Sopara, Maharashtra 401209.
+  - Clinic hours are 8:00 AM to 10:30 PM daily.
+  - The contact number is 074149 44464.
 
   Question: {{{question}}}
   Answer: `,

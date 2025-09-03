@@ -67,7 +67,7 @@ export const TESTIMONIALS: Testimonial[] = [
 export const FAQS: FAQ[] = [
     {
         question: "What are your clinic hours?",
-        answer: "Our clinic is open Monday to Friday from 9:00 AM to 5:00 PM. We are closed on weekends and public holidays."
+        answer: "Our clinic is open daily from 8:00 AM to 10:30 PM."
     },
     {
         question: "How can I book an appointment?",
@@ -75,7 +75,7 @@ export const FAQS: FAQ[] = [
     },
     {
         question: "What insurance plans do you accept?",
-        answer: "We accept most major insurance plans. Please visit our 'Insurance' page or contact our office to verify if your plan is accepted."
+        answer: "We accept most major insurance plans. Please contact our office to verify if your plan is accepted."
     },
     {
         question: "Do I need a referral to see a specialist?",

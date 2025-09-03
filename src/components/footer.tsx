@@ -11,7 +11,7 @@ const Footer = () => {
           <div className="flex flex-col gap-4">
             <Logo />
             <p className="text-muted-foreground max-w-sm">
-              Raja Clinic is dedicated to providing high-quality, compassionate healthcare to our community.
+              Dhanwantri Polyclinic is dedicated to providing high-quality, compassionate healthcare to our community.
             </p>
             <div className="flex gap-4 mt-2">
               <Link href="#" aria-label="Twitter">
@@ -61,15 +61,15 @@ const Footer = () => {
             <div>
               <h4 className="font-semibold text-foreground mb-4">Contact Us</h4>
               <address className="not-italic text-muted-foreground space-y-2">
-                <p>123, MG Road, New Delhi, India</p>
+                <p>04, Keshav Apt Santosh Bhuvan, Valai Pada Road, near Kashi Vishwanath Dham, Valaipada, Manevale Pada, Nalasopara East, Nala Sopara, Maharashtra 401209</p>
                 <p>
-                  <a href="tel:+911234567890" className="hover:text-primary transition-colors">
-                    +91 12345 67890
+                  <a href="tel:07414944464" className="hover:text-primary transition-colors">
+                    074149 44464
                   </a>
                 </p>
                 <p>
-                  <a href="mailto:contact@rajaclinic.com" className="hover:text-primary transition-colors">
-                    contact@rajaclinic.com
+                  <a href="mailto:contact@dhanwantripolyclinic.com" className="hover:text-primary transition-colors">
+                    contact@dhanwantripolyclinic.com
                   </a>
                 </p>
               </address>
@@ -77,7 +77,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="border-t mt-8 pt-6 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Raja Clinic. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Dhanwantri Polyclinic. All rights reserved.</p>
         </div>
       </div>
     </footer>
