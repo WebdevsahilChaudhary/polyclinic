@@ -36,7 +36,7 @@ const faqChatbotPrompt = ai.definePrompt({
   Use the following context to answer the user's question:
   - Raja Clinic offers a range of services including general checkups, specialist consultations, and telemedicine appointments.
   - They accept most major insurance plans, but it's best to check with the clinic directly to confirm coverage.
-  - The clinic is located at 123 Main Street, Anytown, USA.
+  - The clinic is located at 123, MG Road, New Delhi, India.
 
   Question: {{{question}}}
   Answer: `,

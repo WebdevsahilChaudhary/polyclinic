@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { BLOG_POSTS } from '@/lib/constants';
+import { BLOG_POSTS } from '@/lib/constants.tsx';
 
 const post = BLOG_POSTS.find(p => p.slug === 'understanding-your-checkup');
 

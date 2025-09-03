@@ -52,7 +52,7 @@ export const SERVICES: Service[] = [
 export const TESTIMONIALS: Testimonial[] = [
   {
     name: "Sarah L.",
-    quote: "Dr. Raja is the most caring and attentive doctor I've ever had. She truly listens and provides excellent care.",
+    quote: "Dr. Raja is the most caring and attentive doctor I've ever had. He truly listens and provides excellent care.",
   },
   {
     name: "Michael B.",
@@ -96,7 +96,7 @@ export const BLOG_POSTS: BlogPost[] = [
         slug: "healthy-lifestyle-tips",
         title: "5 Simple Tips for a Healthier Lifestyle",
         summary: "Discover five easy-to-implement tips that can make a big difference in your overall health and well-being.",
-        author: "Dr. Priya Raja",
+        author: "Dr. Gupta Raja",
         date: "2024-05-15",
         imageUrl: "https://picsum.photos/1200/600",
         authorImageUrl: "https://picsum.photos/id/237/40/40"
@@ -105,7 +105,7 @@ export const BLOG_POSTS: BlogPost[] = [
         slug: "understanding-your-checkup",
         title: "What to Expect During Your Annual Checkup",
         summary: "An annual checkup is a cornerstone of preventive care. Learn what it involves and how to prepare for your next visit.",
-        author: "Dr. Priya Raja",
+        author: "Dr. Gupta Raja",
         date: "2024-05-01",
         imageUrl: "https://picsum.photos/1200/600",
         authorImageUrl: "https://picsum.photos/id/237/40/40"

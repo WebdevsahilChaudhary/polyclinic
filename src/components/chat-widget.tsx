@@ -16,8 +16,12 @@ interface Message {
   sender: 'user' | 'bot';
 }
 
-export default function ChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+interface ChatWidgetProps {
+  isPageSection?: boolean;
+}
+
+export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
+  const [isOpen, setIsOpen] = useState(isPageSection);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'initial',
@@ -29,16 +33,17 @@ export default function ChatWidget() {
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-  const toggleChat = () => setIsOpen(!isOpen);
+  const toggleChat = () => {
+    if (!isPageSection) {
+      setIsOpen(!isOpen);
+    }
+  };
 
   useEffect(() => {
     if (isOpen && scrollAreaRef.current) {
       setTimeout(() => {
          if (scrollAreaRef.current) {
-            scrollAreaRef.current.scrollTo({
-                top: scrollArearefr.current.scrollHeight,
-                behavior: 'smooth',
-            });
+            scrollAreaRef.current.querySelector('div:last-child')?.scrollIntoView({ behavior: 'smooth' });
          }
       }, 100);
     }
@@ -46,20 +51,20 @@ export default function ChatWidget() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!input.trim() || isLoading) return;
+    const trimmedInput = input.trim();
+    if (!trimmedInput || isLoading) return;
 
     const userMessage: Message = {
       id: `user-${Date.now()}`,
-      text: input,
+      text: trimmedInput,
       sender: 'user',
     };
     setMessages((prev) => [...prev, userMessage]);
-    const currentInput = input;
     setInput('');
     setIsLoading(true);
 
     try {
-      const response = await faqChatbot({ question: currentInput });
+      const response = await faqChatbot({ question: trimmedInput });
       const botMessage: Message = {
         id: `bot-${Date.now()}`,
         text: response.answer,
@@ -78,6 +83,81 @@ export default function ChatWidget() {
       setIsLoading(false);
     }
   };
+
+  if (isPageSection) {
+    return (
+        <Card className="flex flex-col h-[60vh] shadow-2xl">
+          <CardContent className="flex-1 p-0">
+            <ScrollArea className="h-full p-4" ref={scrollAreaRef}>
+              <div className="space-y-4">
+                {messages.map((message) => (
+                  <div
+                    key={message.id}
+                    className={cn(
+                      'flex items-start gap-3',
+                      message.sender === 'user' ? 'justify-end' : 'justify-start'
+                    )}
+                  >
+                    {message.sender === 'bot' && (
+                      <Avatar className="w-8 h-8">
+                        <AvatarFallback><Bot size={20} /></AvatarFallback>
+                      </Avatar>
+                    )}
+                    <div
+                      className={cn(
+                        'rounded-lg px-4 py-2 max-w-[80%]',
+                        message.sender === 'user'
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-muted'
+                      )}
+                    >
+                      <p className="text-sm">{message.text}</p>
+                    </div>
+                    {message.sender === 'user' && (
+                      <Avatar className="w-8 h-8">
+                         <AvatarFallback><User size={20} /></AvatarFallback>
+                      </Avatar>
+                    )}
+                  </div>
+                ))}
+                {isLoading && (
+                   <div className="flex items-start gap-3 justify-start">
+                      <Avatar className="w-8 h-8">
+                        <AvatarFallback><Bot size={20} /></AvatarFallback>
+                      </Avatar>
+                      <div className="rounded-lg px-4 py-2 bg-muted">
+                        <div className="flex items-center gap-2">
+                            <span className="h-2 w-2 bg-foreground rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+                            <span className="h-2 w-2 bg-foreground rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+                            <span className="h-2 w-2 bg-foreground rounded-full animate-bounce"></span>
+                        </div>
+                      </div>
+                  </div>
+                )}
+              </div>
+            </ScrollArea>
+          </CardContent>
+          <CardFooter className="p-2 border-t">
+            <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
+              <Input
+                type="text"
+                placeholder="Type your question..."
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                disabled={isLoading}
+                autoComplete="off"
+                className="flex-1"
+              />
+              <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
+                <Send className="w-4 h-4" />
+                <span className="sr-only">Send message</span>
+              </Button>
+            </form>
+             <p className="sr-only">Press <kbd><CornerDownLeft /></kbd> to send</p>
+          </CardFooter>
+        </Card>
+    );
+  }
 
   return (
     <>

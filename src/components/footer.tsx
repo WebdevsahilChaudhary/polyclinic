@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Twitter, Facebook, Instagram } from 'lucide-react';
 import Logo from './logo';
-import { NAV_LINKS } from '@/lib/constants';
+import { NAV_LINKS } from '@/lib/constants.tsx';
 
 const Footer = () => {
   return (
@@ -61,10 +61,10 @@ const Footer = () => {
             <div>
               <h4 className="font-semibold text-foreground mb-4">Contact Us</h4>
               <address className="not-italic text-muted-foreground space-y-2">
-                <p>123 Main Street, Anytown, USA</p>
+                <p>123, MG Road, New Delhi, India</p>
                 <p>
-                  <a href="tel:1234567890" className="hover:text-primary transition-colors">
-                    (123) 456-7890
+                  <a href="tel:+911234567890" className="hover:text-primary transition-colors">
+                    +91 12345 67890
                   </a>
                 </p>
                 <p>
