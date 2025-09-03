@@ -32,13 +32,17 @@ export default function ChatWidget() {
   const toggleChat = () => setIsOpen(!isOpen);
 
   useEffect(() => {
-    if (scrollAreaRef.current) {
-      scrollAreaRef.current.scrollTo({
-        top: scrollAreaRef.current.scrollHeight,
-        behavior: 'smooth',
-      });
+    if (isOpen && scrollAreaRef.current) {
+      setTimeout(() => {
+         if (scrollAreaRef.current) {
+            scrollAreaRef.current.scrollTo({
+                top: scrollArearefr.current.scrollHeight,
+                behavior: 'smooth',
+            });
+         }
+      }, 100);
     }
-  }, [messages]);
+  }, [messages, isOpen]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -50,11 +54,12 @@ export default function ChatWidget() {
       sender: 'user',
     };
     setMessages((prev) => [...prev, userMessage]);
+    const currentInput = input;
     setInput('');
     setIsLoading(true);
 
     try {
-      const response = await faqChatbot({ question: input });
+      const response = await faqChatbot({ question: currentInput });
       const botMessage: Message = {
         id: `bot-${Date.now()}`,
         text: response.answer,

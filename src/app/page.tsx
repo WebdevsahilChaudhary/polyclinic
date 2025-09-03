@@ -5,7 +5,7 @@ import { HeartPulse, Stethoscope, Video, Quote, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { SERVICES, TESTIMONIALS } from '@/lib/constants';
+import { SERVICES, TESTIMONIALS } from '@/lib/constants.tsx';
 
 export default function Home() {
   return (
@@ -13,10 +13,10 @@ export default function Home() {
       <section className="relative w-full bg-primary/10 py-20 md:py-32">
         <div className="container mx-auto px-4 md:px-6 text-center">
           <div className="max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-bold text-primary-foreground tracking-tighter mb-4">
+            <h1 className="text-4xl md:text-6xl font-bold text-foreground tracking-tighter mb-4">
               Your Trusted Partner in Health
             </h1>
-            <p className="text-lg md:text-xl text-primary-foreground/80 mb-8">
+            <p className="text-lg md:text-xl text-foreground/80 mb-8">
               Providing compassionate and comprehensive care for our community. Schedule your appointment online today.
             </p>
             <Button asChild size="lg">
