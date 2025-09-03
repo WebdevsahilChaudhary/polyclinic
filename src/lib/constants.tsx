@@ -1,11 +1,12 @@
 import React from 'react';
-import { HeartPulse, Stethoscope, Video, Activity, Milk, Brain } from "lucide-react";
+import { HeartPulse, Stethoscope, Video, Activity, Milk, Brain, MessageSquare } from "lucide-react";
 import type { NavLink, Service, Testimonial, FAQ, BlogPost } from "./types";
 
 export const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/telemedicine", label: "Telemedicine" },
+  { href: "/ask-raja", label: "Ask Dr. Raja" },
   { href: "/blog", label: "Blog" },
   { href: "/faq", label: "FAQ" },
 ];

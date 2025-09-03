@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { SERVICES, TESTIMONIALS } from '@/lib/constants.tsx';
-import ChatWidget from '@/components/chat-widget';
 
 export default function Home() {
   return (
@@ -43,7 +42,7 @@ export default function Home() {
             <div>
               <h2 className="text-3xl font-bold text-foreground mb-4">Meet Dr. Gupta Raja</h2>
               <p className="text-muted-foreground mb-6 text-lg">
-                With over 15 years of experience in family medicine, Dr. Raja is dedicated to providing personalized care that focuses on your long-term health and well-being. She believes in building strong patient-doctor relationships based on trust and open communication. Her compassionate approach and commitment to excellence make her a trusted healthcare provider in the community.
+                With over 15 years of experience in family medicine, Dr. Raja is dedicated to providing personalized care that focuses on your long-term health and well-being. He believes in building strong patient-doctor relationships based on trust and open communication. His compassionate approach and commitment to excellence make him a trusted healthcare provider in the community.
               </p>
               <Button variant="secondary" asChild>
                 <Link href="/faq">Learn More</Link>
@@ -84,20 +83,6 @@ export default function Home() {
               <Link href="/services">View All Services</Link>
             </Button>
           </div>
-        </div>
-      </section>
-
-      <section id="ask-raja" className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-                <h2 className="text-3xl font-bold text-foreground mb-4">Ask Dr. Raja</h2>
-                <p className="text-muted-foreground text-lg">
-                Have a question? Our AI assistant can help you with information about our services, insurance, and more.
-                </p>
-            </div>
-            <div className="max-w-2xl mx-auto">
-                <ChatWidget isPageSection={true} />
-            </div>
         </div>
       </section>
 

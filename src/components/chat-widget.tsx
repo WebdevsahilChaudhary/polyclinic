@@ -1,12 +1,12 @@
 'use client';
 
 import { useState, useRef, useEffect, type FormEvent } from 'react';
-import { Bot, MessageSquare, Send, X, User, CornerDownLeft } from 'lucide-react';
+import { Bot, MessageSquare, Send, X, User } from 'lucide-react';
 import { faqChatbot } from '@/ai/flows/faq-chatbot';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 
@@ -31,7 +31,6 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
 
   const toggleChat = () => {
@@ -41,14 +40,10 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
   };
 
   useEffect(() => {
-    if (isOpen && viewportRef.current) {
-      setTimeout(() => {
-        if (viewportRef.current) {
-          viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
-        }
-      }, 100);
+    if (viewportRef.current) {
+        viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
     }
-  }, [messages, isOpen]);
+  }, [messages]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -87,9 +82,9 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
 
   if (isPageSection) {
     return (
-        <Card className="flex flex-col h-[60vh] shadow-2xl">
+        <Card className="flex flex-col h-[70vh] shadow-2xl">
           <CardContent className="flex-1 p-0">
-            <ScrollArea className="h-full" ref={scrollAreaRef}>
+            <ScrollArea className="h-full">
              <div className="p-4 space-y-4" ref={viewportRef}>
                 {messages.map((message) => (
                   <div
@@ -112,7 +107,7 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
                           : 'bg-muted'
                       )}
                     >
-                      <p className="text-sm">{message.text}</p>
+                      <p className="text-sm whitespace-pre-wrap">{message.text}</p>
                     </div>
                     {message.sender === 'user' && (
                       <Avatar className="w-8 h-8">
@@ -138,7 +133,7 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
               </div>
             </ScrollArea>
           </CardContent>
-          <CardFooter className="p-2 border-t">
+          <CardFooter className="p-4 border-t">
             <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
               <Input
                 type="text"
@@ -154,7 +149,6 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
                 <span className="sr-only">Send message</span>
               </Button>
             </form>
-             <p className="sr-only">Press <kbd><CornerDownLeft /></kbd> to send</p>
           </CardFooter>
         </Card>
     );
@@ -174,8 +168,8 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
       </div>
 
       <div className={cn("fixed bottom-4 right-4 z-50 w-full max-w-sm transition-transform duration-300 ease-in-out", isOpen ? 'translate-x-0' : 'translate-x-[120%]')}>
-        <Card className="flex flex-col h-[60vh] shadow-2xl">
-          <CardHeader className="flex flex-row items-center justify-between border-b">
+        <Card className="flex flex-col h-[70vh] shadow-2xl">
+          <CardHeader className="flex flex-row items-center justify-between border-b p-4">
             <div className="flex items-center gap-3">
               <Bot className="w-6 h-6 text-primary" />
               <CardTitle className="text-lg">Ask Dr. Raja</CardTitle>
@@ -185,7 +179,7 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
             </Button>
           </CardHeader>
           <CardContent className="flex-1 p-0">
-            <ScrollArea className="h-full" ref={scrollAreaRef}>
+            <ScrollArea className="h-full">
               <div className="p-4 space-y-4" ref={viewportRef}>
                 {messages.map((message) => (
                   <div
@@ -208,7 +202,7 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
                           : 'bg-muted'
                       )}
                     >
-                      <p className="text-sm">{message.text}</p>
+                      <p className="text-sm whitespace-pre-wrap">{message.text}</p>
                     </div>
                     {message.sender === 'user' && (
                       <Avatar className="w-8 h-8">
@@ -234,7 +228,7 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
               </div>
             </ScrollArea>
           </CardContent>
-          <CardFooter className="p-2 border-t">
+          <CardFooter className="p-4 border-t">
             <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
               <Input
                 type="text"
@@ -250,7 +244,6 @@ export default function ChatWidget({ isPageSection = false }: ChatWidgetProps) {
                 <span className="sr-only">Send message</span>
               </Button>
             </form>
-             <p className="sr-only">Press <kbd><CornerDownLeft /></kbd> to send</p>
           </CardFooter>
         </Card>
       </div>
