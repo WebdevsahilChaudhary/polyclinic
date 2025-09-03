@@ -31,7 +31,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="rounded-lg overflow-hidden shadow-lg">
               <Image
-                src="https://picsum.photos/600/600"
+                src="https://lh3.googleusercontent.com/p/AF1QipPA-qGuOUWWhz4c3PrqhzmtWpMB5Ws9sXzkdcTz=s680-w680-h510-rw"
                 alt="Dr. Gupta Raja"
                 width={600}
                 height={600}
