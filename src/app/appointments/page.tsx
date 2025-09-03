@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -19,7 +20,7 @@ import { SERVICES } from '@/lib/constants.tsx';
 
 const appointmentFormSchema = z.object({
   fullName: z.string().min(2, { message: 'Full name must be at least 2 characters.' }),
-  email: z.string().email({ message: 'Please enter a valid email address.' }).optional(),
+  email: z.string().email({ message: 'Please enter a valid email address.' }).optional().or(z.literal('')),
   phone: z.string().min(10, { message: 'Please enter a valid phone number.' }),
   service: z.string({ required_error: 'Please select a service.' }),
   appointmentDate: z.date({ required_error: 'A date is required.' }),
@@ -38,6 +39,12 @@ export default function AppointmentsPage() {
   const { toast } = useToast();
   const form = useForm<AppointmentFormValues>({
     resolver: zodResolver(appointmentFormSchema),
+    defaultValues: {
+      fullName: '',
+      email: '',
+      phone: '',
+      notes: '',
+    },
   });
 
   function onSubmit(data: AppointmentFormValues) {
